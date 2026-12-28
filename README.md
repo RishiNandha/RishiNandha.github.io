@@ -3,7 +3,7 @@ This repository contains my personal website. The source code is free to use and
 I have made this template mostly from scratch. If you like it, feel free to host yours with this! My webpage active at [RishiNandha.github.io](https://rishinandha.github.io/)
 
 ## Change Log
-
+- Dec '26: Added Cookbook - Directly builds MD files
 - Aug '26: Added Blog - Directly renders from MD files
 - Mar '26: Added Prerendering and Client-side hydration.
 - Nov '25: First Commit. SPA page with a navigation bar.
@@ -17,6 +17,7 @@ I have made this template mostly from scratch. If you like it, feel free to host
 - [Blog - List of posts](https://rishinandha.github.io/blog/)
 - [Blog  Post - "Leading a Student Club [Part 1]: What Makes or Breaks a Team"](https://rishinandha.github.io/blog/leading-a-student-club-pt1/)
 - [Blog Post - "Full Duplex Research at IIT Madras](https://rishinandha.github.io/blog/full-duplex/)
+- [Cookbook of High-Protein Economic Vegan Recipes](https://rishinandha.github.io/activism/cookbook)
 
 ## Template License
 
