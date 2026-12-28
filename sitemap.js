@@ -11,6 +11,16 @@ const blogUrls = blogData
   .filter((b) => b.publish === 1)
   .map((b) => b.url);
 
+// Scan cookbook directory for published recipes (one JSON per region, so dedupe by slug)
+const recipesPath = path.resolve(__dirname, "src/assets/cookbook/recipes");
+const recipeSlugs = [...new Set(
+  fs.readdirSync(recipesPath, { recursive: true })
+    .filter((file) => file.endsWith(".json"))
+    .map((file) => JSON.parse(fs.readFileSync(path.join(recipesPath, file), "utf-8")))
+    .filter((r) => r.publish)
+    .map((r) => r.slug)
+)].sort();
+
 // Generate sitemap
 const baseUrl = 'https://rishinandha.github.io'
 const today = new Date().toISOString().split('T')[0]
@@ -60,6 +70,25 @@ sitemap += `
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>${baseUrl}/activism/cookbook/</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>`
+
+// Add recipes dynamically
+recipeSlugs.forEach((slug) => {
+  sitemap += `
+  <url>
+    <loc>${baseUrl}/activism/cookbook/${slug}/</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>`
+})
+
+sitemap += `
 </urlset>`
 
 fs.writeFileSync(
@@ -67,7 +96,7 @@ fs.writeFileSync(
   sitemap
 )
 
-console.log(`✓ Generated sitemap with ${blogUrls.length} blog posts`)
+console.log(`✓ Generated sitemap with ${blogUrls.length} blog posts and ${recipeSlugs.length} recipes`)
 
 const staticPages = [
   { label: 'Home',     url: `${baseUrl}/` },
@@ -75,10 +104,15 @@ const staticPages = [
   { label: 'Blog',     url: `${baseUrl}/blog` },
   { label: 'Music',    url: `${baseUrl}/music` },
   { label: 'Activism', url: `${baseUrl}/activism` },
+  { label: 'Cookbook', url: `${baseUrl}/activism/cookbook` },
 ]
 
 const blogListItems = blogUrls
   .map((url) => `      <li><a href="${baseUrl}/blog/${url}">${url}</a></li>`)
+  .join('\n')
+
+const recipeListItems = recipeSlugs
+  .map((slug) => `      <li><a href="${baseUrl}/activism/cookbook/${slug}">${slug}</a></li>`)
   .join('\n')
 
 const staticListItems = staticPages
@@ -115,9 +149,14 @@ ${staticListItems}
 ${blogListItems}
   </ul>
 
+  <h2>Recipes</h2>
+  <ul>
+${recipeListItems}
+  </ul>
+
   <footer>Last updated: ${today}</footer>
 </body>
 </html>`
 
 fs.writeFileSync(path.resolve(__dirname, 'public/sitemap.html'), htmlSitemap)
-console.log(`✓ Generated HTML sitemap with ${blogUrls.length} blog posts`)
+console.log(`✓ Generated HTML sitemap with ${blogUrls.length} blog posts and ${recipeSlugs.length} recipes`)

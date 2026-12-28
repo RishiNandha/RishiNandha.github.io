@@ -23,6 +23,57 @@
   margin-top: 2rem;
 }
 
+/* Desktop: 374x300 photos and tighter vertical spacing, so the next card peeks in below the first */
+@media (min-width: 769px) {
+  .activism-unit .activism-image-wrapper img {
+    height: auto;
+    aspect-ratio: 374 / 300;
+  }
+
+  .activism-unit.oneunit {
+    padding: 0.75rem 3rem;
+  }
+
+  .activism-unit + .activism-unit {
+    margin-top: -0.75rem;
+  }
+
+  .activism-unit .activism-title {
+    margin-top: 0.5rem;
+  }
+
+  .activism-unit .activism-card {
+    padding: 0.5rem 0 0;
+  }
+
+  .activism-unit .activism-left {
+    flex: 0 0 min(374px, 38%);
+    padding: 0.875rem 1rem 0.875rem 0.5rem;
+  }
+
+  .activism-unit .activism-right {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0.875rem 0.5rem 0.875rem 1rem;
+  }
+
+  .activism-unit .activism-description {
+    margin-bottom: 0;
+  }
+
+  .activism-unit .activism-description > p {
+    margin: 0;
+  }
+
+  .activism-unit .activism-description > p + p {
+    margin-top: 1rem;
+  }
+
+  .activism-unit .activism-links {
+    margin-top: 1.25rem;
+  }
+}
+
 @media (max-width: 768px) {
   .activism-date {
     text-align: center;
