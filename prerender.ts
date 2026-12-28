@@ -119,7 +119,8 @@ function buildMetaTags(route: string): string {
 
   if (route.startsWith("/activism/cookbook")) {
     title = `Cookbook - ${AUTHOR}`;
-    description = "Recipes ranked by protein per local cost and protein per 100 calories.";
+    description = "High protein vegan recipes, ranked by protein per local cost and protein per 100 calories.";
+    keywords = "protein rich vegan recipes, cost efficient high protein vegan recipes";
     const slug = route.split("/")[3];
     if (slug) {
       const recipe = cookbookRecipes.find(recipe => recipe.publish && recipe.slug === slug);

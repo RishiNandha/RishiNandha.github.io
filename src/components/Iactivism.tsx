@@ -42,8 +42,10 @@ function resolveLink(link: string) {
 }
 
 export function Iactivism(props: ActivismProps) {
-  const imageSrc =
-    activismImages[`/src/assets/activism/thumbnails/${props.thumbnail}`];
+  // "/..." is a file in public/, anything else is in assets/activism/thumbnails
+  const imageSrc = props.thumbnail.startsWith("/")
+    ? props.thumbnail
+    : activismImages[`/src/assets/activism/thumbnails/${props.thumbnail}`];
 
   return (
     <div className="oneunit activism-unit">

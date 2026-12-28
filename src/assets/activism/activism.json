@@ -1,5 +1,18 @@
 [
   {
+    "title": "Friends, Not Food - Cook Book",
+    "publish": 1,
+    "thumbnail": "/cookbook/tofu-bhurji.jpg",
+    "date": "28/12/2026",
+    "links": [
+       {
+         "link": "/activism/cookbook/",
+         "annotation": "Open the Cook Book"
+       }
+    ],
+    "description": "I strongly believe in making the \"additions first, before subtractions\": If you are in the journey of letting go of your old eating habits and starting to eat cruelty-free, or have a friend you are trying to introduce to the idea of veganism or if you have a hesitation to try because \"The food options are limited\"; this one is for you.\n\nThis has high-protein cost-efficient dishes that I make almost every other day. I guarantee you that this will undo any of the \"going vegan is costly\", \"vegan food is not tasty\" or \"vegan food doesn't have protein\" stereotypes!"
+  },
+  {
     "title": "Friends, Not Food [Exemplar Activism] - Vegan / Anti-Speciesism T-Shirt",
     "publish": 1,
     "thumbnail": "FNF_Thumbnail.jpg",
